@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SecureBank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SecureBank</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Accounts</a>
+    <a href="#">Payments</a>
+    <a href="#">Support</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to SecureBank</h1>
+  <p>Trusted digital banking platform</p>
+  <button onclick="checkStatus()">Check Backend Service</button>
+  <div id="result">Status: Waiting...</div>
+</section>
+
+<footer>
+  © 2025 SecureBank Ltd.
+</footer>
+
+<script>
+function checkStatus() {
+  fetch("http://EC2_PUBLIC_IP:5000/api/status")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText =
+        "Status: " + data.status;
+    })
+    .catch(() => {
+      document.getElementById("result").innerText =
+        "Status: Backend not reachable";
+    });
+}
+</script>
+
+</body>
+</html>
